@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-muted: #f3ede3;
+  --ink: #1a1a1a;
+  --ink-muted: #5a5248;
+  --ink-subtle: #786f64;
+  --border: #e5dccf;
+  --accent: #9b1c1c;
+  --accent-hover: #7f1d1d;
+  --accent-soft: #f7e9e9;
+  --badge-pub-bg: #e7f3ec;
+  --badge-pub-ink: #166534;
+  --badge-wip-bg: #fef3c7;
+  --badge-wip-ink: #92400e;
+  --badge-rem-bg: #efe9df;
+  --badge-rem-ink: #57534e;
+}
+
+[data-theme="sepia"] {
+  --bg: #f4ece0;
+  --surface: #fbf5eb;
+  --surface-muted: #e9dece;
+  --ink: #2b2118;
+  --ink-muted: #5b4938;
+  --ink-subtle: #75614d;
+  --border: #d8c8b3;
+  --accent: #8b261d;
+  --accent-hover: #6e1c14;
+  --accent-soft: #ead9d3;
+  --badge-pub-bg: #dcebe0;
+  --badge-pub-ink: #1a5430;
+  --badge-wip-bg: #f4e2b8;
+  --badge-wip-ink: #7a480d;
+  --badge-rem-bg: #e5dac9;
+  --badge-rem-ink: #5b4938;
+}
+
+[data-theme="dark"] {
+  --bg: #141312;
+  --surface: #1d1b19;
+  --surface-muted: #262320;
+  --ink: #ede7dd;
+  --ink-muted: #b8aea0;
+  --ink-subtle: #8f8578;
+  --border: #332e29;
+  --accent: #e05252;
+  --accent-hover: #f06e6e;
+  --accent-soft: #381e1e;
+  --badge-pub-bg: #163022;
+  --badge-pub-ink: #7ad39c;
+  --badge-wip-bg: #3b2d12;
+  --badge-wip-ink: #f6c45b;
+  --badge-rem-bg: #2a2622;
+  --badge-rem-ink: #a89f91;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+.font-serif-bn {
+  font-family: "Noto Serif Bengali", Georgia, serif;
+}
+
+.font-ui-bn {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+}
+
+.editorial-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  box-shadow: 0 12px 28px -18px rgba(26, 26, 26, 0.28);
+}
+
+.reading-prose p {
+  margin-bottom: 1.35em;
+  line-height: 1.98;
+  text-align: left;
+  color: var(--ink);
+}
+
+.reading-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-subtle);
+}
