@@ -192,7 +192,7 @@ export default function ReaderView({
               {story.category}
             </span>
             <span className="font-ui-bn text-xs" style={{ color: 'var(--ink-subtle)' }}>
-              নূর ফার্ম হাউস · ১০০ দিনে ১০০ সাহিত্যিক
+              নূর ফার্ম হাউস · বাংলা সাহিত্য ব্লগ
             </span>
           </div>
 
@@ -397,7 +397,7 @@ export default function ReaderView({
             জিহাদুল ইসলাম নূর (Jihadul Islam Nur)
           </p>
           <p className="font-ui-bn mt-0.5 text-sm" style={{ color: 'var(--ink-muted)' }}>
-            প্রকাশনা: নূর ফার্ম হাউস (Nur Farm House) · ১০০ দিনে ১০০ সাহিত্যিক
+            প্রকাশনা: নূর ফার্ম হাউস (Nur Farm House)
           </p>
         </div>
 

@@ -35,7 +35,7 @@ export default function Header({ route, onNavigate, onVideosClick, theme, onThem
               নূর ফার্ম হাউস
             </div>
             <div className="font-ui-bn hidden text-[11px] font-medium sm:block" style={{ color: 'var(--ink-subtle)' }}>
-              ১০০ দিনে ১০০ সাহিত্যিক · বাংলা সাহিত্য ব্লগ
+              বাংলা সাহিত্য ব্লগ
             </div>
           </div>
         </button>

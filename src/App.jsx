@@ -184,13 +184,13 @@ export default function App() {
                           className="font-serif-bn text-2xl font-bold tracking-tight sm:text-3xl"
                           style={{ color: 'var(--ink)' }}
                         >
-                          ১০০ দিনে ১০০ সাহিত্যিক
+                          নূর ফার্ম হাউস
                         </h1>
                         <span
                           className="font-ui-bn rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
                           style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
                         >
-                          নূর ফার্ম হাউস
+                          বাংলা সাহিত্য ব্লগ
                         </span>
                       </div>
                       <p className="font-ui-bn mt-0.5 text-xs sm:text-sm" style={{ color: 'var(--ink-muted)' }}>
@@ -472,7 +472,7 @@ export default function App() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6">
           <div>
             <div className="font-serif-bn text-lg font-bold" style={{ color: 'var(--ink)' }}>
-              নূর ফার্ম হাউস · ১০০ দিনে ১০০ সাহিত্যিক
+              নূর ফার্ম হাউস · বাংলা সাহিত্য ব্লগ
             </div>
             <p className="font-ui-bn mt-1 text-xs" style={{ color: 'var(--ink-muted)' }}>
               গবেষণা ও লেখনী: জিহাদুল ইসলাম নূর (Jihadul Islam Nur) · প্রকাশনা: নূর ফার্ম হাউস (Nur Farm House)
