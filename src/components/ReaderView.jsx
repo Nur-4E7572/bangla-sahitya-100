@@ -56,10 +56,11 @@ export default function ReaderView({
     }
   }, [story.slug, edition])
 
-  const activeChapters =
-    edition === 'alt' && story.altEdition ? story.altEdition.chapters : story.chapters
-  const activeTitle =
-    edition === 'alt' && story.altEdition ? story.altEdition.title : story.title
+  const useAlt = edition === 'alt' && story.altEdition
+  const activeChapters = useAlt ? story.altEdition.chapters : story.chapters
+  const activeTitle = useAlt ? story.altEdition.title : story.title
+  const activeThumbnail = useAlt && story.altEdition.thumbnail ? story.altEdition.thumbnail : story.thumbnail
+  const activeSourceFile = useAlt && story.altEdition.sourceFile ? story.altEdition.sourceFile : story.sourceFile
 
   const scrollToChapter = (idx) => {
     const el = document.getElementById(`chapter-${idx}`)
@@ -107,7 +108,6 @@ export default function ReaderView({
           </button>
 
           <div className="flex items-center gap-2">
-            {/* Font size control */}
             <div
               className="flex items-center rounded-full border p-0.5"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
@@ -142,7 +142,6 @@ export default function ReaderView({
               </button>
             </div>
 
-            {/* Reader Theme pills */}
             <div
               className="hidden sm:flex items-center rounded-full border p-0.5"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface)' }}
@@ -185,7 +184,6 @@ export default function ReaderView({
 
       {/* Article container */}
       <article className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
-        {/* Header meta */}
         <header className="mx-auto max-w-[68ch]">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span
@@ -254,8 +252,8 @@ export default function ReaderView({
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--surface-muted)' }}
           >
             <img
-              src={story.thumbnail}
-              alt={`${story.author} — ${story.title}`}
+              src={activeThumbnail}
+              alt={`${story.author} — ${activeTitle}`}
               className="aspect-video w-full object-cover"
             />
           </div>
@@ -267,7 +265,7 @@ export default function ReaderView({
           </figcaption>
         </figure>
 
-        {/* Optional second edition switcher (e.g., Bankimchandra) */}
+        {/* Dynamic edition switcher (Bankimchandra & Vidyasagar) */}
         {story.altEdition && (
           <div
             className="mx-auto mb-8 flex max-w-[68ch] flex-wrap items-center gap-2 rounded-xl border p-3"
@@ -285,7 +283,7 @@ export default function ReaderView({
                 color: edition === 'primary' ? '#fff' : 'var(--ink)',
               }}
             >
-              মূল সংস্করণ (গঠন ও বিতর্ক)
+              {story.primaryEditionLabel || 'মূল সংস্করণ'}
             </button>
             <button
               type="button"
@@ -296,7 +294,7 @@ export default function ReaderView({
                 color: edition === 'alt' ? '#fff' : 'var(--ink)',
               }}
             >
-              দ্বিতীয় সংস্করণ (বাংলা উপন্যাসের স্থপতি)
+              {story.altEdition.label || 'দ্বিতীয় সংস্করণ'}
             </button>
           </div>
         )}
@@ -366,7 +364,7 @@ export default function ReaderView({
           </div>
 
           <p className="font-ui-bn mb-3 text-xs sm:text-sm" style={{ color: 'var(--ink-muted)' }}>
-            মূল পাণ্ডুলিপি: <strong style={{ color: 'var(--ink)' }}>{story.sourceFile}</strong> (Google Drive → YouTube Srt 101 → Srt)
+            মূল পাণ্ডুলিপি: <strong style={{ color: 'var(--ink)' }}>{activeSourceFile}</strong> (Google Drive → YouTube Srt 101 → Srt)
           </p>
 
           {story.sources && story.sources.length > 0 ? (
