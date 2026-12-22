@@ -1,8 +1,16 @@
-import { Home, Search, Play, List, Sun, ScrollText, Moon } from 'lucide-react'
+import { Home, Search, BookOpen, PlayCircle, Sun, ScrollText, Moon } from 'lucide-react'
 
-export default function BottomNav({ route, theme, onNavigate, onSearchClick, onThemeCycle, featuredSlug }) {
-  const isHome = route.view === 'home'
-  const isDir = route.view === 'directory'
+export default function BottomNav({
+  route,
+  theme,
+  onNavigate,
+  onSearchClick,
+  onVideosClick,
+  onThemeCycle,
+  featuredSlug,
+  videosActive,
+}) {
+  const isHome = route.view === 'home' && !videosActive
   const isFeatured = route.view === 'story' && route.slug === featuredSlug
 
   const ThemeIcon = theme === 'dark' ? Moon : theme === 'sepia' ? ScrollText : Sun
@@ -53,27 +61,27 @@ export default function BottomNav({ route, theme, onNavigate, onSearchClick, onT
           aria-current={isFeatured ? 'page' : undefined}
           className="font-ui-bn flex flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-semibold transition-all cursor-pointer active:scale-95"
           style={{
-            backgroundColor: isFeatured ? 'var(--accent)' : 'var(--accent)',
+            backgroundColor: 'var(--accent)',
             color: '#ffffff',
             boxShadow: '0 6px 16px -6px rgba(155, 28, 28, 0.55)',
           }}
         >
-          <Play className="h-[18px] w-[18px] fill-current" />
+          <BookOpen className="h-[18px] w-[18px]" strokeWidth={2.2} />
           <span>সর্বশেষ</span>
         </button>
 
         <button
           type="button"
-          onClick={() => onNavigate('#/directory')}
-          aria-current={isDir ? 'page' : undefined}
+          onClick={onVideosClick}
+          aria-current={videosActive ? 'page' : undefined}
           className={itemClass}
           style={{
-            backgroundColor: isDir ? 'var(--accent-soft)' : 'transparent',
-            color: isDir ? 'var(--accent)' : 'var(--ink-muted)',
+            backgroundColor: videosActive ? 'var(--accent-soft)' : 'transparent',
+            color: videosActive ? 'var(--accent)' : 'var(--ink-muted)',
           }}
         >
-          <List className="h-[19px] w-[19px]" strokeWidth={isDir ? 2.4 : 2} />
-          <span>১০০ তালিকা</span>
+          <PlayCircle className="h-[19px] w-[19px]" strokeWidth={videosActive ? 2.4 : 2} />
+          <span>ভিডিও</span>
         </button>
 
         <button

@@ -1,5 +1,4 @@
 import { Play, PlayCircle, BookOpen, Layers } from 'lucide-react'
-import StatusBadge from './StatusBadge'
 
 const AVATAR_COLORS = [
   '#7f1d1d',
@@ -51,24 +50,19 @@ export default function StoryCard({ story, onRead }) {
           </span>
         </div>
 
-        {/* Top-left serial pill */}
-        <span className="font-ui-bn absolute left-2.5 top-2.5 rounded-md bg-black/75 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-xs">
-          {story.serialBn === 'বিশেষ' ? 'বিশেষ' : `#${story.serialBn}`}
+        {/* Subtle category badge */}
+        <span className="font-ui-bn absolute left-2.5 top-2.5 rounded-md bg-black/72 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-xs">
+          {story.category}
         </span>
 
-        {/* Top-right status pill */}
-        <div className="absolute right-2.5 top-2.5">
-          <StatusBadge status={story.status} subtle />
-        </div>
-
-        {/* Bottom-right YouTube-style duration/chapter timestamp badge */}
+        {/* Bottom-right duration/chapter timestamp badge */}
         <span className="font-ui-bn absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-black/82 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-xs">
           <Layers className="h-3 w-3 opacity-85" />
           {story.chapterCountBn} পর্ব · {story.readingTime.replace(' পাঠ', '')}
         </span>
       </button>
 
-      {/* YouTube-style Channel Metadata Row */}
+      {/* Channel / Blog Post Metadata Row */}
       <div className="mt-3 flex flex-1 items-start gap-3">
         <button
           type="button"

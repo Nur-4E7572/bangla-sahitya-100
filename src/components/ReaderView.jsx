@@ -12,7 +12,6 @@ import {
   ScrollText,
   Moon,
 } from 'lucide-react'
-import StatusBadge from './StatusBadge'
 
 const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯']
 const toBn = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)])
@@ -104,7 +103,7 @@ export default function ReaderView({
             style={{ color: 'var(--ink)' }}
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>সব পাঠ্যে ফিরুন</span>
+            <span>সব লেখায় ফিরুন</span>
           </button>
 
           <div className="flex items-center gap-2">
@@ -187,14 +186,13 @@ export default function ReaderView({
         <header className="mx-auto max-w-[68ch]">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span
-              className="font-ui-bn rounded-full px-2.5 py-0.5 text-xs font-semibold"
+              className="font-ui-bn rounded-full px-3 py-0.5 text-xs font-semibold"
               style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
             >
-              {story.serialBn === 'বিশেষ' ? 'বিশেষ পর্ব' : `ক্রম ${story.serialBn}`}
-            </span>
-            <StatusBadge status={story.status} />
-            <span className="font-ui-bn text-xs" style={{ color: 'var(--ink-subtle)' }}>
               {story.category}
+            </span>
+            <span className="font-ui-bn text-xs" style={{ color: 'var(--ink-subtle)' }}>
+              নূর ফার্ম হাউস · ১০০ দিনে ১০০ সাহিত্যিক
             </span>
           </div>
 
@@ -226,7 +224,7 @@ export default function ReaderView({
                 {story.startDate}
               </span>
             )}
-            <span className="font-ui-bn">গবেষণা ও লেখনী: জিহাদুল ইসলাম নূর</span>
+            <span className="font-ui-bn">লেখক: জিহাদুল ইসলাম নূর</span>
           </div>
 
           {story.youtubeUrl && (
@@ -261,7 +259,7 @@ export default function ReaderView({
             className="font-ui-bn mt-2.5 text-center text-xs"
             style={{ color: 'var(--ink-subtle)' }}
           >
-            {story.author} · নূর ফার্ম হাউস — ১০০ দিনে ১০০ সাহিত্যিক
+            {story.author} · নূর ফার্ম হাউস — বাংলা সাহিত্য ব্লগ
           </figcaption>
         </figure>
 
@@ -364,7 +362,7 @@ export default function ReaderView({
           </div>
 
           <p className="font-ui-bn mb-3 text-xs sm:text-sm" style={{ color: 'var(--ink-muted)' }}>
-            মূল পাণ্ডুলিপি: <strong style={{ color: 'var(--ink)' }}>{activeSourceFile}</strong> (Google Drive → YouTube Srt 101 → Srt)
+            মূল পাণ্ডুলিপি: <strong style={{ color: 'var(--ink)' }}>{activeSourceFile}</strong>
           </p>
 
           {story.sources && story.sources.length > 0 ? (
@@ -382,7 +380,7 @@ export default function ReaderView({
             </ul>
           ) : (
             <p className="font-ui-bn text-xs leading-relaxed sm:text-sm" style={{ color: 'var(--ink-subtle)' }}>
-              এই পাঠ্যটি সরাসরি মূল সংরক্ষিত পাণ্ডুলিপি থেকে কোনো অংশ বাদ না দিয়ে পূর্ণাঙ্গভাবে প্রকাশ করা হয়েছে।
+              এই লেখাটি মূল সংরক্ষিত পাণ্ডুলিপি থেকে কোনো অংশ বাদ না দিয়ে পূর্ণাঙ্গভাবে প্রকাশ করা হয়েছে।
             </p>
           )}
         </section>
@@ -405,7 +403,7 @@ export default function ReaderView({
 
         {/* Previous / Next navigation */}
         <nav
-          aria-label="পরবর্তী ও পূর্ববর্তী পাঠ্য"
+          aria-label="পরবর্তী ও পূর্ববর্তী লেখা"
           className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2"
         >
           {prevStory ? (
@@ -417,7 +415,7 @@ export default function ReaderView({
               <ArrowLeft className="h-5 w-5 shrink-0" style={{ color: 'var(--accent)' }} />
               <div className="min-w-0">
                 <div className="font-ui-bn text-[11px] font-semibold" style={{ color: 'var(--ink-subtle)' }}>
-                  পূর্ববর্তী পাঠ্য
+                  পূর্ববর্তী লেখা
                 </div>
                 <div className="font-serif-bn truncate text-sm font-bold sm:text-base" style={{ color: 'var(--ink)' }}>
                   {prevStory.title}
@@ -436,7 +434,7 @@ export default function ReaderView({
             >
               <div className="min-w-0">
                 <div className="font-ui-bn text-[11px] font-semibold" style={{ color: 'var(--ink-subtle)' }}>
-                  পরবর্তী পাঠ্য
+                  পরবর্তী লেখা
                 </div>
                 <div className="font-serif-bn truncate text-sm font-bold sm:text-base" style={{ color: 'var(--ink)' }}>
                   {nextStory.title}

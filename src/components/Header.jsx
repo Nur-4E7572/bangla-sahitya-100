@@ -1,8 +1,7 @@
-import { BookOpen, List, Sun, Moon, ScrollText } from 'lucide-react'
+import { Home, PlayCircle, Sun, Moon, ScrollText } from 'lucide-react'
 
-export default function Header({ route, onNavigate, theme, onThemeChange }) {
+export default function Header({ route, onNavigate, onVideosClick, theme, onThemeChange }) {
   const isHome = route.view === 'home'
-  const isDir = route.view === 'directory'
 
   const themes = [
     { id: 'light', label: 'আলো', icon: Sun },
@@ -36,7 +35,7 @@ export default function Header({ route, onNavigate, theme, onThemeChange }) {
               নূর ফার্ম হাউস
             </div>
             <div className="font-ui-bn hidden text-[11px] font-medium sm:block" style={{ color: 'var(--ink-subtle)' }}>
-              ১০০ দিনে ১০০ সাহিত্যিক
+              ১০০ দিনে ১০০ সাহিত্যিক · বাংলা সাহিত্য ব্লগ
             </div>
           </div>
         </button>
@@ -51,21 +50,18 @@ export default function Header({ route, onNavigate, theme, onThemeChange }) {
               color: isHome ? 'var(--accent)' : 'var(--ink-muted)',
             }}
           >
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>পাঠ্য</span>
+            <Home className="h-3.5 w-3.5" />
+            <span>হোম</span>
           </button>
 
           <button
             type="button"
-            onClick={() => onNavigate('#/directory')}
-            className="font-ui-bn inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm"
-            style={{
-              backgroundColor: isDir ? 'var(--accent-soft)' : 'transparent',
-              color: isDir ? 'var(--accent)' : 'var(--ink-muted)',
-            }}
+            onClick={onVideosClick}
+            className="font-ui-bn inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm hover:opacity-80"
+            style={{ color: 'var(--ink-muted)' }}
           >
-            <List className="h-3.5 w-3.5" />
-            <span>১০০ তালিকা</span>
+            <PlayCircle className="h-3.5 w-3.5" />
+            <span>ভিডিও পর্ব</span>
           </button>
 
           <div
